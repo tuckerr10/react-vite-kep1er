@@ -1,0 +1,230 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&display=swap");
+
+/* --- Reset dan Styling Dasar --- */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.members-page {
+  font-family: "Instrument Sans", sans-serif;
+  color: #333; /* Sedikit lebih lembut dari hitam pekat */
+  /* TAMBAHKAN GRADASI DI SINI */
+  background: linear-gradient(
+    180deg,
+    rgba(231, 176, 236, 0.7) 18.27%,
+    rgba(255, 241, 150, 0.6)
+  );
+  padding-top: 1px; /* Mencegah margin collapse */
+  padding-bottom: 5rem;
+}
+
+/* --- Header dan Teks Intro --- */
+.members-header {
+  text-align: center;
+  padding: 4rem 2rem 2rem 2rem;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.members-title {
+  font-family: "Konkhmer Sleokchher", cursive; /* Samakan font dengan Shop */
+  font-size: clamp(2.5rem, 6vw, 3.5rem); /* Samakan ukuran dengan Shop */
+  margin-bottom: 1.5rem;
+  color: #522076; /* UBAH WARNA JUDUL DI SINI */
+}
+
+.members-intro-text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* --- Container Utama dengan Warna Ungu --- */
+.members-wrapper {
+  /* HAPUS background-color agar gradasi terlihat */
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+/* --- Setiap Item Anggota --- */
+.member-item {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  transition: transform 0.3s ease-in-out;
+  transform: scale(0.95);
+}
+
+.member-item.active {
+  transform: scale(1);
+}
+
+.member-item.layout-right {
+  flex-direction: row;
+}
+
+.member-item.layout-left {
+  flex-direction: row-reverse;
+}
+
+.member-details {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.7); /* Buat sedikit transparan */
+  padding: 2rem;
+  border-radius: 8px;
+  backdrop-filter: blur(5px); /* Efek glassmorphism */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.member-name {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #522076; /* Samakan warna nama anggota */
+}
+
+.member-description {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* --- Efek Flip Card --- */
+.flip-card-container {
+  background-color: transparent;
+  width: 339px;
+  height: 428px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.flip-card-container:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+/* --- BAGIAN YANG DIPERBAIKI --- */
+
+.flip-card-front {
+  background-color: #d9d9d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden; /* Penting agar sudut gambar ikut membulat */
+}
+
+.flip-card-back {
+  /* Ganti warna solid dengan gradasi yang sesuai tema */
+  background: linear-gradient(180deg, #e7b0ec, #fff196);
+
+  /* Properti untuk memusatkan bingkai di tengah */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem; /* Jarak antara tepi kartu dan bingkai */
+
+  /* Properti yang sudah ada */
+  transform: rotateY(180deg);
+}
+
+/* --- STYLE BARU UNTUK TEKS DI BELAKANG KARTU (PENTING) --- */
+/* --- STYLE BARU UNTUK BINGKAI FOTO --- */
+.photocard-frame {
+  width: 100%;
+  height: 100%;
+
+  /* UBAH 'member' menjadi 'Member' DI SINI */
+  background-image: url("../assets/images/Member/photocard_bg.png");
+
+  background-size: cover; /* 'cover' lebih cocok untuk bingkai penuh */
+  background-position: center;
+
+  /* Properti untuk menata teks di dalam bingkai */
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem; /* Ruang di dalam bingkai */
+  border-radius: 8px; /* Samakan dengan radius kartu */
+  box-sizing: border-box;
+}
+
+/* --- STYLE UNTUK TEKS DI DALAM BINGKAI --- */
+.member-roles {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.75rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  max-width: 90%;
+}
+
+.member-back-desc {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  max-width: 90%;
+}
+
+/* Aturan untuk gambar anggota di dalam kartu */
+.member-photo {
+  width: 100%; /* Membuat gambar memenuhi lebar kartu */
+  height: 100%; /* Membuat gambar memenuhi tinggi kartu */
+  object-fit: cover; /* Memotong gambar agar pas tanpa distorsi */
+}
+
+/* --- AKHIR BAGIAN YANG DIPERBAIKI --- */
+
+/* --- Responsivitas --- */
+@media (max-width: 768px) {
+  .member-item {
+    /* UBAH DARI column-reverse MENJADI column AGAR GAMBAR DI ATAS */
+    flex-direction: column;
+    text-align: center;
+    transform: scale(1);
+    gap: 2rem;
+  }
+
+  .member-item.active {
+    transform: scale(1);
+  }
+
+  .member-item.layout-left,
+  .member-item.layout-right {
+    /* PASTIKAN INI JUGA DIUBAH MENJADI column */
+    flex-direction: column;
+  }
+}
